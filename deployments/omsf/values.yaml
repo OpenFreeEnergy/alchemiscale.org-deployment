@@ -19,17 +19,38 @@ s3:
   prefix: omsf
   region: us-east-1
 
+# The APIs share c6a.large nodes (~3Gi allocatable, ~350Mi of it taken by
+# add-ons), one client-api and one compute-api per node. Limits are sized so
+# both fit on a node together: a pod that outgrows its limit is OOM-killed and
+# restarts in place, rather than pushing the node into memory pressure and
+# getting evicted along with its neighbours. CPU requests follow observed use,
+# which is a few millicores.
 clientApi:
   replicas: 2
   workers: 4
   config:
     timeout: 2400
+  # observed peak ~460Mi
+  resources:
+    requests:
+      cpu: 200m
+      memory: 768Mi
+    limits:
+      memory: 1Gi
 
 computeApi:
   replicas: 2
-  workers: 8
+  # workers grow to ~300Mi each under load; at 8 a pod reached ~2.5Gi and was
+  # repeatedly evicted
+  workers: 4
   config:
     timeout: 600
+  resources:
+    requests:
+      cpu: 200m
+      memory: 1536Mi
+    limits:
+      memory: 1536Mi
 
 # mirrors the strategist-config.yaml the root instance runs today
 strategist:

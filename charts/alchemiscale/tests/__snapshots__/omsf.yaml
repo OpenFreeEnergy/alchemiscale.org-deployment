@@ -287,10 +287,10 @@ spec:
             failureThreshold: 5
           resources:
             limits:
-              memory: 4Gi
-            requests:
-              cpu: 500m
               memory: 1Gi
+            requests:
+              cpu: 200m
+              memory: 768Mi
       volumes:
         - name: config
           configMap:
@@ -356,7 +356,7 @@ spec:
             - "--port"
             - "1841"
             - "--workers"
-            - "8"
+            - "4"
             - "--config-file"
             - "/mnt/compute-api-config.yaml"
           ports:
@@ -410,10 +410,10 @@ spec:
             failureThreshold: 5
           resources:
             limits:
-              memory: 4Gi
+              memory: 1536Mi
             requests:
-              cpu: 500m
-              memory: 1Gi
+              cpu: 200m
+              memory: 1536Mi
       volumes:
         - name: config
           configMap:
